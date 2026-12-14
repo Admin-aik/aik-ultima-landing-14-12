@@ -5,7 +5,7 @@ import {BRAND_LOGO, CONTACT_DETAILS, NAV_LINKS} from '../data/aik-content';
   selector: 'app-site-footer',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <footer class="border-t border-slate-200/80 bg-[#F6F8FC] py-12 lg:py-16">
+    <footer class="border-t border-slate-300/85 bg-[#D8E0E7] py-12 lg:py-16">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid md:grid-cols-12 gap-8 items-start">
           <div class="md:col-span-5">
@@ -43,7 +43,7 @@ import {BRAND_LOGO, CONTACT_DETAILS, NAV_LINKS} from '../data/aik-content';
             <p>
               <a
                 [href]="'mailto:' + contact.institutionalEmail"
-                class="hover:text-blue-700 transition-colors"
+                class="hover:text-sky-800 transition-colors"
               >
                 {{ contact.institutionalEmail }}
               </a>
@@ -51,7 +51,7 @@ import {BRAND_LOGO, CONTACT_DETAILS, NAV_LINKS} from '../data/aik-content';
             <p>
               <a
                 [href]="'mailto:' + contact.directEmail"
-                class="hover:text-blue-700 transition-colors"
+                class="hover:text-sky-800 transition-colors"
               >
                 {{ contact.directEmail }}
               </a>
@@ -61,7 +61,7 @@ import {BRAND_LOGO, CONTACT_DETAILS, NAV_LINKS} from '../data/aik-content';
                 [href]="contact.whatsappHref"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:text-blue-700 transition-colors tabular-nums"
+                class="hover:text-sky-800 transition-colors tabular-nums"
               >
                 {{ contact.phoneDisplay }}
               </a>
@@ -70,7 +70,7 @@ import {BRAND_LOGO, CONTACT_DETAILS, NAV_LINKS} from '../data/aik-content';
         </div>
 
         <div
-          class="mt-10 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500"
+          class="mt-10 pt-6 border-t border-slate-300/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-600"
         >
           <p>© 2026 AIK Soluciones Estratégicas. Todos los derechos reservados.</p>
           <p>Formación docente e institucional · IA · Software · Hardware STEAM</p>

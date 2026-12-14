@@ -18,12 +18,12 @@ type ProgramFilter = 'all' | ProgramLevel['id'];
   template: `
     <section
       id="como-lo-hacemos"
-      class="py-16 lg:py-24 bg-[#F6F8FC] border-b border-slate-200/70"
+      class="py-16 lg:py-24 bg-[#DDE4EA] border-b border-slate-300/80"
     >
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <!-- Unified Concrete Header -->
         <div class="max-w-3xl">
-          <p class="text-xs font-medium tracking-wide text-slate-500 mb-3">
+          <p class="text-xs font-medium tracking-wide text-slate-600 mb-3">
             01 · Cómo lo hacemos y programas
           </p>
           <h2
@@ -31,11 +31,6 @@ type ProgramFilter = 'all' | ProgramLevel['id'];
           >
             Herramientas integradas y niveles progresivos para evolucionar desde la práctica
           </h2>
-          <p class="mt-4 text-base sm:text-[17px] leading-relaxed text-slate-600">
-            Cada experiencia formativa articula inteligencia artificial, software y hardware en tres
-            niveles concretos: desde renovar la planificación en el aula hasta consolidar
-            laboratorios vivos con sello propio.
-          </p>
         </div>
 
         <!-- Part A: Tríada de Herramientas Aplicadas -->
@@ -47,12 +42,12 @@ type ProgramFilter = 'all' | ProgramLevel['id'];
                 tool.surfaceClass +
                 ' ' +
                 (selectedToolId() === tool.id
-                  ? 'border-blue-500 ring-2 ring-blue-600/15 shadow-xs'
-                  : 'border-slate-200/85 hover:border-slate-300')
+                  ? 'border-sky-700 ring-2 ring-sky-700/20 shadow-xs'
+                  : 'border-slate-300/85 hover:border-slate-400')
               "
             >
               <div
-                class="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-sky-50 to-violet-50 border-b border-slate-200/70"
+                class="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-[#D8E5EF] to-[#D8EAE1] border-b border-slate-300/70"
               >
                 @if (!failedImages()[tool.id]) {
                   <img
@@ -72,8 +67,8 @@ type ProgramFilter = 'all' | ProgramLevel['id'];
               </div>
 
               <div class="flex flex-1 flex-col p-6">
-                <div class="flex items-center gap-2 text-xs text-slate-500 tabular-nums">
-                  <span class="font-semibold text-blue-700">{{ tool.index }}</span>
+                <div class="flex items-center gap-2 text-xs text-slate-600 tabular-nums">
+                  <span class="font-semibold text-sky-800">{{ tool.index }}</span>
                   <span aria-hidden="true">·</span>
                   <span>{{ tool.subtitle }}</span>
                 </div>
@@ -82,19 +77,19 @@ type ProgramFilter = 'all' | ProgramLevel['id'];
                   {{ tool.title }}
                 </h3>
 
-                <p class="mt-2.5 text-sm leading-[1.65] text-slate-600 flex-1">
+                <p class="mt-2.5 text-sm leading-[1.65] text-slate-700 flex-1">
                   {{ tool.description }}
                 </p>
 
-                <div class="mt-5 pt-3.5 border-t border-slate-200/75">
+                <div class="mt-5 pt-3.5 border-t border-slate-300/75">
                   <button
                     type="button"
                     (click)="selectTool(tool.id)"
                     [attr.aria-pressed]="selectedToolId() === tool.id"
-                    class="inline-flex items-center gap-1.5 text-sm font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-md py-1"
-                    [class.text-blue-700]="selectedToolId() === tool.id"
+                    class="inline-flex items-center gap-1.5 text-sm font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700 rounded-md py-1"
+                    [class.text-sky-700]="selectedToolId() === tool.id"
                     [class.text-slate-700]="selectedToolId() !== tool.id"
-                    [class.hover:text-blue-700]="selectedToolId() !== tool.id"
+                    [class.hover:text-sky-700]="selectedToolId() !== tool.id"
                   >
                     <span>
                       {{
@@ -115,20 +110,20 @@ type ProgramFilter = 'all' | ProgramLevel['id'];
 
         <!-- Compact Practical Workshop Strip for Selected Tool -->
         @if (activeTool(); as currentTool) {
-          <div class="mt-5 rounded-2xl border border-slate-200/90 bg-white px-6 py-5 sm:px-7">
+          <div class="mt-5 rounded-2xl border border-slate-300/85 bg-[#ECEFF3] px-6 py-5 sm:px-7">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-8">
               <div class="lg:max-w-md">
-                <p class="text-xs font-medium text-violet-700 tabular-nums">
+                <p class="text-xs font-medium text-emerald-800 tabular-nums">
                   En taller · {{ currentTool.index }} {{ currentTool.title }}
                 </p>
-                <p class="mt-1 text-sm leading-relaxed text-slate-600">
+                <p class="mt-1 text-sm leading-relaxed text-slate-700">
                   {{ currentTool.workshopFocus }}
                 </p>
               </div>
               <ul class="grid sm:grid-cols-3 gap-4 flex-1 lg:border-l lg:border-slate-200/80 lg:pl-8">
                 @for (output of currentTool.practicalOutputs; track output; let idx = $index) {
                   <li class="text-xs sm:text-sm leading-relaxed text-slate-700 font-medium">
-                    <span class="block text-xs font-semibold text-blue-700 tabular-nums mb-0.5">
+                    <span class="block text-xs font-semibold text-sky-700 tabular-nums mb-0.5">
                       0{{ idx + 1 }}
                     </span>
                     {{ output }}
@@ -140,10 +135,10 @@ type ProgramFilter = 'all' | ProgramLevel['id'];
         }
 
         <!-- Part B: Tres Niveles Progresivos de Formación -->
-        <div id="programas" class="mt-14 pt-12 border-t border-slate-200/80">
+        <div id="programas" class="mt-14 pt-12 border-t border-slate-300/80">
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div class="max-w-2xl">
-              <p class="text-xs font-medium tracking-wide text-blue-700 mb-2">
+              <p class="text-xs font-medium tracking-wide text-emerald-800 mb-2">
                 Ruta formativa progresiva
               </p>
               <h3
@@ -157,15 +152,15 @@ type ProgramFilter = 'all' | ProgramLevel['id'];
             <div
               role="tablist"
               aria-label="Filtrar programas por nivel"
-              class="inline-flex flex-wrap items-center gap-1 rounded-xl bg-white border border-slate-200/85 p-1 self-start lg:self-auto"
+              class="inline-flex flex-wrap items-center gap-1 rounded-xl bg-[#ECEFF3] border border-slate-300/85 p-1 self-start lg:self-auto"
             >
               <button
                 type="button"
                 role="tab"
                 [attr.aria-selected]="activeFilter() === 'all'"
                 (click)="setFilter('all')"
-                class="rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                [class.bg-blue-600]="activeFilter() === 'all'"
+                class="rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700"
+                [class.bg-sky-700]="activeFilter() === 'all'"
                 [class.text-white]="activeFilter() === 'all'"
                 [class.text-slate-600]="activeFilter() !== 'all'"
                 [class.hover:text-slate-950]="activeFilter() !== 'all'"
@@ -179,8 +174,8 @@ type ProgramFilter = 'all' | ProgramLevel['id'];
                   role="tab"
                   [attr.aria-selected]="activeFilter() === level.id"
                   (click)="setFilter(level.id)"
-                  class="rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer min-h-[40px] tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                  [class.bg-blue-600]="activeFilter() === level.id"
+                  class="rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer min-h-[40px] tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700"
+                  [class.bg-sky-700]="activeFilter() === level.id"
                   [class.text-white]="activeFilter() === level.id"
                   [class.text-slate-600]="activeFilter() !== level.id"
                   [class.hover:text-slate-950]="activeFilter() !== level.id"
@@ -198,11 +193,11 @@ type ProgramFilter = 'all' | ProgramLevel['id'];
           >
             @for (level of visibleLevels(); track level.id) {
               <article
-                class="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7"
+                class="flex flex-col justify-between rounded-2xl border border-slate-300/85 bg-[#EDF1F5] p-6 sm:p-7"
               >
                 <div>
-                  <div class="flex items-center justify-between gap-3 text-xs text-slate-500 tabular-nums">
-                    <span class="font-semibold text-blue-700">{{ level.levelNumber }}</span>
+                  <div class="flex items-center justify-between gap-3 text-xs text-slate-600 tabular-nums">
+                    <span class="font-semibold text-sky-800">{{ level.levelNumber }}</span>
                     <span>{{ level.toolsLine }}</span>
                   </div>
 
@@ -210,11 +205,11 @@ type ProgramFilter = 'all' | ProgramLevel['id'];
                     {{ level.title }}
                   </h4>
 
-                  <p class="mt-1.5 text-sm font-semibold text-violet-700">
+                  <p class="mt-1.5 text-sm font-semibold text-emerald-800">
                     {{ level.focusGoal }}
                   </p>
 
-                  <p class="mt-3 text-sm leading-[1.65] text-slate-600">
+                  <p class="mt-3 text-sm leading-[1.65] text-slate-700">
                     {{ level.summary }}
                   </p>
 
@@ -224,11 +219,11 @@ type ProgramFilter = 'all' | ProgramLevel['id'];
                     </p>
                   }
 
-                  <ul class="mt-5 space-y-2 pt-4 border-t border-slate-100">
+                  <ul class="mt-5 space-y-2 pt-4 border-t border-slate-300/70">
                     @for (item of level.deliverables; track item) {
                       <li class="flex items-start gap-2 text-xs sm:text-sm leading-relaxed text-slate-700">
                         <mat-icon
-                          class="!text-[17px] !w-[17px] !h-[17px] text-blue-600 shrink-0 mt-0.5"
+                          class="!text-[17px] !w-[17px] !h-[17px] text-emerald-700 shrink-0 mt-0.5"
                           aria-hidden="true"
                         >
                           check_circle_outline
@@ -239,12 +234,12 @@ type ProgramFilter = 'all' | ProgramLevel['id'];
                   </ul>
                 </div>
 
-                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                  <span class="text-xs text-slate-500 truncate">{{ level.durationHint }}</span>
+                <div class="mt-6 pt-4 border-t border-slate-300/70 flex items-center justify-between gap-3">
+                  <span class="text-xs text-slate-600 truncate">{{ level.durationHint }}</span>
                   <button
                     type="button"
                     (click)="onRequestLevel(level.id)"
-                    class="inline-flex items-center gap-1.5 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-800 hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                    class="inline-flex items-center gap-1.5 rounded-xl bg-white/90 border border-slate-300 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-800 hover:bg-sky-700 hover:border-sky-700 hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700"
                   >
                     <span>Solicitar ruta</span>
                     <mat-icon class="!text-[16px] !w-[16px] !h-[16px]" aria-hidden="true">
@@ -261,30 +256,30 @@ type ProgramFilter = 'all' | ProgramLevel['id'];
         <div class="mt-10 grid md:grid-cols-2 gap-6">
           @for (addon of valueAdds; track addon.id) {
             <article
-              class="flex flex-col justify-between rounded-2xl border border-slate-200/85 p-6 sm:p-7"
-              [class.bg-white]="addon.id === 'cifraflow'"
-              [class.bg-[#F4F1FA]]="addon.id === 'certificaciones'"
+              class="flex flex-col justify-between rounded-2xl border border-slate-300/85 p-6 sm:p-7"
+              [class.bg-[#EAEFF4]]="addon.id === 'cifraflow'"
+              [class.bg-[#D7E7DF]]="addon.id === 'certificaciones'"
             >
               <div>
-                <p class="text-xs font-medium text-violet-700">
+                <p class="text-xs font-medium text-emerald-800">
                   {{ addon.kicker }}
                 </p>
                 <h4 class="mt-1.5 font-display text-lg font-bold tracking-tight text-slate-950">
                   {{ addon.title }}
                 </h4>
-                <p class="mt-2.5 text-sm leading-[1.65] text-slate-600">
+                <p class="mt-2.5 text-sm leading-[1.65] text-slate-700">
                   {{ addon.description }}
                 </p>
               </div>
 
-              <div class="mt-5 pt-4 border-t border-slate-200/75 flex flex-wrap items-center justify-between gap-3">
-                <p class="text-xs text-slate-500">
+              <div class="mt-5 pt-4 border-t border-slate-300/75 flex flex-wrap items-center justify-between gap-3">
+                <p class="text-xs text-slate-600">
                   {{ addon.highlights[0] }}
                 </p>
                 <button
                   type="button"
                   (click)="onSelectValueAdd(addon.id)"
-                  class="inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:text-blue-800 transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-md py-1"
+                  class="inline-flex items-center gap-1.5 text-sm font-medium text-sky-800 hover:text-sky-900 transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700 rounded-md py-1"
                 >
                   <span>{{ addon.ctaLabel }}</span>
                   <mat-icon class="!text-[17px] !w-[17px] !h-[17px]" aria-hidden="true">

@@ -92,7 +92,7 @@ export const TRIAD_TOOLS: TriadTool[] = [
     imageUrl: '/assets/images/ia_venezuela_1797236369087.jpg',
     imageAlt:
       'Docente venezolana planificando clases y estructurando ideas en su laptop y cuaderno dentro de un aula luminosa',
-    surfaceClass: 'bg-[#F3F7FD]',
+    surfaceClass: 'bg-[#DCE7F0]',
     workshopFocus:
       'Talleres prácticos donde cada docente transforma sus objetivos de aprendizaje en secuencias didácticas, rúbricas y recursos originales asistidos por IA con criterio propio.',
     practicalOutputs: [
@@ -111,7 +111,7 @@ export const TRIAD_TOOLS: TriadTool[] = [
     imageUrl: '/assets/images/software_venezuela_1797236369187.jpg',
     imageAlt:
       'Dos educadores venezolanos revisando simulaciones interactivas y un panel conectado en tablet y monitor dentro de un aula moderna',
-    surfaceClass: 'bg-white',
+    surfaceClass: 'bg-[#ECEFF3]',
     workshopFocus:
       'Integración real de entornos digitales en la ruta pedagógica para fomentar cultura financiera con CifraFlow (Educación Financiera Gamificada) y dar seguimiento continuo mediante Edutech Connect.',
     practicalOutputs: [
@@ -130,7 +130,7 @@ export const TRIAD_TOOLS: TriadTool[] = [
     imageUrl: '/assets/images/hardware_venezuela_1797236369525.jpg',
     imageAlt:
       'Facilitadora venezolana guiando a un estudiante en el armado de un prototipo electrónico STEAM frente a una pantalla interactiva',
-    surfaceClass: 'bg-[#F5F3FB]',
+    surfaceClass: 'bg-[#DAE9E1]',
     workshopFocus:
       'Prácticas presenciales donde docentes y equipos escolares experimentan con prototipos físicos, pantallas inteligentes y entornos inmersivos listos para llevar al aula.',
     practicalOutputs: [

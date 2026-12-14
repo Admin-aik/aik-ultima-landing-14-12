@@ -40,12 +40,12 @@ interface SubmittedSummary {
   imports: [ReactiveFormsModule, MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="contacto" class="py-20 lg:py-28 bg-white">
+    <section id="contacto" class="py-20 lg:py-28 bg-[#E8EDF2]">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           <!-- Left Column: Direct Contact Channels -->
           <div class="lg:col-span-5">
-            <p class="text-xs font-medium tracking-wide text-slate-500 mb-3">
+            <p class="text-xs font-medium tracking-wide text-slate-600 mb-3">
               03 · Contacto y postulación
             </p>
 
@@ -55,33 +55,33 @@ interface SubmittedSummary {
               Inicie un proceso de formación a la medida de su ecosistema
             </h2>
 
-            <p class="mt-5 text-base sm:text-[17px] leading-[1.7] text-slate-600">
+            <p class="mt-5 text-base sm:text-[17px] leading-[1.7] text-slate-700">
               Ya sea que busque impulsar su propio crecimiento como educador, renovar la propuesta
               formativa de su institución o postular su curso como docente jubilado, diseñemos
               juntos el siguiente paso.
             </p>
 
-            <div class="mt-10 divide-y divide-slate-200/80 border-y border-slate-200/80">
+            <div class="mt-10 divide-y divide-slate-300/80 border-y border-slate-300/80">
               <a
                 [href]="'mailto:' + contact.institutionalEmail"
-                class="group flex items-center justify-between gap-4 py-4 hover:bg-slate-50/70 transition-colors px-2 -mx-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                class="group flex items-center justify-between gap-4 py-4 hover:bg-white/60 transition-colors px-2 -mx-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700"
               >
                 <div class="flex items-center gap-3.5 min-w-0">
                   <mat-icon
-                    class="!text-[20px] !w-[20px] !h-[20px] text-blue-600 shrink-0"
+                    class="!text-[20px] !w-[20px] !h-[20px] text-sky-700 shrink-0"
                     aria-hidden="true"
                   >
                     mail_outline
                   </mat-icon>
                   <div class="min-w-0">
-                    <p class="text-xs font-medium text-slate-500">Correo institucional</p>
-                    <p class="text-sm sm:text-base font-medium text-slate-900 truncate group-hover:text-blue-700">
+                    <p class="text-xs font-medium text-slate-600">Correo institucional</p>
+                    <p class="text-sm sm:text-base font-medium text-slate-900 truncate group-hover:text-sky-800">
                       {{ contact.institutionalEmail }}
                     </p>
                   </div>
                 </div>
                 <mat-icon
-                  class="!text-[18px] !w-[18px] !h-[18px] text-slate-400 group-hover:text-blue-600 shrink-0"
+                  class="!text-[18px] !w-[18px] !h-[18px] text-slate-400 group-hover:text-sky-700 shrink-0"
                   aria-hidden="true"
                 >
                   north_east
@@ -90,24 +90,24 @@ interface SubmittedSummary {
 
               <a
                 [href]="'mailto:' + contact.directEmail"
-                class="group flex items-center justify-between gap-4 py-4 hover:bg-slate-50/70 transition-colors px-2 -mx-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                class="group flex items-center justify-between gap-4 py-4 hover:bg-white/60 transition-colors px-2 -mx-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700"
               >
                 <div class="flex items-center gap-3.5 min-w-0">
                   <mat-icon
-                    class="!text-[20px] !w-[20px] !h-[20px] text-violet-600 shrink-0"
+                    class="!text-[20px] !w-[20px] !h-[20px] text-emerald-700 shrink-0"
                     aria-hidden="true"
                   >
                     alternate_email
                   </mat-icon>
                   <div class="min-w-0">
-                    <p class="text-xs font-medium text-slate-500">Contacto directo</p>
-                    <p class="text-sm sm:text-base font-medium text-slate-900 truncate group-hover:text-blue-700">
+                    <p class="text-xs font-medium text-slate-600">Contacto directo</p>
+                    <p class="text-sm sm:text-base font-medium text-slate-900 truncate group-hover:text-sky-800">
                       {{ contact.directEmail }}
                     </p>
                   </div>
                 </div>
                 <mat-icon
-                  class="!text-[18px] !w-[18px] !h-[18px] text-slate-400 group-hover:text-blue-600 shrink-0"
+                  class="!text-[18px] !w-[18px] !h-[18px] text-slate-400 group-hover:text-sky-700 shrink-0"
                   aria-hidden="true"
                 >
                   north_east
@@ -118,24 +118,24 @@ interface SubmittedSummary {
                 [href]="contact.whatsappHref"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group flex items-center justify-between gap-4 py-4 hover:bg-slate-50/70 transition-colors px-2 -mx-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                class="group flex items-center justify-between gap-4 py-4 hover:bg-white/60 transition-colors px-2 -mx-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700"
               >
                 <div class="flex items-center gap-3.5 min-w-0">
                   <mat-icon
-                    class="!text-[20px] !w-[20px] !h-[20px] text-blue-600 shrink-0"
+                    class="!text-[20px] !w-[20px] !h-[20px] text-emerald-700 shrink-0"
                     aria-hidden="true"
                   >
                     chat
                   </mat-icon>
                   <div class="min-w-0">
-                    <p class="text-xs font-medium text-slate-500">WhatsApp / Teléfono</p>
-                    <p class="text-sm sm:text-base font-medium text-slate-900 tabular-nums group-hover:text-blue-700">
+                    <p class="text-xs font-medium text-slate-600">WhatsApp / Teléfono</p>
+                    <p class="text-sm sm:text-base font-medium text-slate-900 tabular-nums group-hover:text-sky-800">
                       {{ contact.phoneDisplay }}
                     </p>
                   </div>
                 </div>
                 <mat-icon
-                  class="!text-[18px] !w-[18px] !h-[18px] text-slate-400 group-hover:text-blue-600 shrink-0"
+                  class="!text-[18px] !w-[18px] !h-[18px] text-slate-400 group-hover:text-sky-700 shrink-0"
                   aria-hidden="true"
                 >
                   north_east
@@ -146,10 +146,10 @@ interface SubmittedSummary {
 
           <!-- Right Column: Reactive Contact Form -->
           <div class="lg:col-span-7">
-            <div class="rounded-2xl border border-slate-200/90 bg-[#FAFBFD] p-6 sm:p-9">
+            <div class="rounded-2xl border border-slate-300/90 bg-[#DCE3EA] p-6 sm:p-9">
               @if (submittedSummary(); as summary) {
                 <div class="py-4">
-                  <div class="flex items-center gap-3 text-blue-700">
+                  <div class="flex items-center gap-3 text-emerald-800">
                     <mat-icon class="!text-[26px] !w-[26px] !h-[26px]" aria-hidden="true">
                       check_circle
                     </mat-icon>
@@ -174,7 +174,7 @@ interface SubmittedSummary {
                       [href]="whatsappSummaryUrl()"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white hover:bg-blue-700 transition-colors whitespace-nowrap min-h-[44px]"
+                      class="inline-flex items-center gap-2 rounded-xl bg-sky-700 px-5 py-3 text-sm font-medium text-white hover:bg-sky-800 transition-colors whitespace-nowrap min-h-[44px]"
                     >
                       <mat-icon class="!text-[18px] !w-[18px] !h-[18px]" aria-hidden="true">
                         chat
@@ -207,7 +207,7 @@ interface SubmittedSummary {
                         formControlName="name"
                         autocomplete="name"
                         placeholder="Ej. María Fernanda Rojas"
-                        class="w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-colors min-h-[44px]"
+                        class="w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-700/20 focus:border-sky-700 transition-colors min-h-[44px]"
                         [class.border-red-400]="showError('name')"
                         [class.border-slate-300]="!showError('name')"
                       />
@@ -228,7 +228,7 @@ interface SubmittedSummary {
                         formControlName="email"
                         autocomplete="email"
                         placeholder="nombre@colegio.edu"
-                        class="w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-colors min-h-[44px]"
+                        class="w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-700/20 focus:border-sky-700 transition-colors min-h-[44px]"
                         [class.border-red-400]="showError('email')"
                         [class.border-slate-300]="!showError('email')"
                       />
@@ -248,7 +248,7 @@ interface SubmittedSummary {
                       <select
                         id="contact-profile"
                         formControlName="profile"
-                        class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-colors min-h-[44px]"
+                        class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-700/20 focus:border-sky-700 transition-colors min-h-[44px]"
                       >
                         <option value="docentes">Soy Docente</option>
                         <option value="escuelas">Represento a una Escuela / Institución</option>
@@ -263,7 +263,7 @@ interface SubmittedSummary {
                       <select
                         id="contact-program"
                         formControlName="program"
-                        class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-colors min-h-[44px]"
+                        class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-700/20 focus:border-sky-700 transition-colors min-h-[44px]"
                       >
                         <option value="institucional">Diagnóstico institucional a la medida</option>
                         <option value="nivel-1">Nivel 1: Fundamentos y Nueva Mirada</option>
@@ -286,14 +286,14 @@ interface SubmittedSummary {
                       class="block text-sm font-medium text-slate-800 mb-1.5"
                     >
                       Especialidad, curso a dictar o institución educativa
-                      <span class="font-normal text-slate-500">(opcional)</span>
+                      <span class="font-normal text-slate-600">(opcional)</span>
                     </label>
                     <input
                       id="contact-institution"
                       type="text"
                       formControlName="institution"
                       placeholder="Nombre del colegio, área docente o curso/oficio que deseas dictar"
-                      class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-colors min-h-[44px]"
+                      class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-700/20 focus:border-sky-700 transition-colors min-h-[44px]"
                     />
                   </div>
 
@@ -306,7 +306,7 @@ interface SubmittedSummary {
                       rows="4"
                       formControlName="message"
                       placeholder="Cuéntanos sobre tus objetivos formativos, equipo docente o contexto de aula..."
-                      class="w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-colors"
+                      class="w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-700/20 focus:border-sky-700 transition-colors"
                       [class.border-red-400]="showError('message')"
                       [class.border-slate-300]="!showError('message')"
                     ></textarea>
@@ -324,14 +324,14 @@ interface SubmittedSummary {
                   }
 
                   <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
-                    <p class="text-xs text-slate-500">
+                    <p class="text-xs text-slate-600">
                       Respuesta directa de nuestro equipo de formación.
                     </p>
 
                     <button
                       type="submit"
                       [disabled]="isSubmitting()"
-                      class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-medium text-white shadow-sm hover:bg-blue-700 disabled:opacity-60 transition-colors duration-200 whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                      class="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-700 px-6 py-3 text-sm font-medium text-white shadow-sm hover:bg-sky-800 disabled:opacity-60 transition-colors duration-200 whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700 focus-visible:ring-offset-2"
                     >
                       <span>
                         {{ isSubmitting() ? 'Enviando solicitud...' : 'Enviar consulta de formación' }}
