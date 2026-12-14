@@ -11,9 +11,10 @@ import {HERO_IMAGE} from '../data/aik-content';
       id="inicio"
       class="relative overflow-hidden bg-gradient-to-br from-[#F2F6FC] via-[#FAFBFD] to-[#F4F1FA] border-b border-slate-200/70"
     >
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14">
+        <!-- Unified Hero Visual & Core Concept -->
         <div
-          class="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-[#FAFBFD] min-h-[520px] lg:min-h-[600px] flex items-center"
+          class="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-[#FAFBFD] min-h-[480px] lg:min-h-[540px] flex items-center"
         >
           <!-- Editorial 16:9 Photograph with CSS Fallback -->
           <div
@@ -33,36 +34,36 @@ import {HERO_IMAGE} from '../data/aik-content';
 
           <!-- Measured Luminous Gradient Scrim for 4.5:1+ Text Contrast -->
           <div
-            class="absolute inset-0 bg-gradient-to-t from-[#FAFBFD]/95 via-[#FAFBFD]/88 to-[#FAFBFD]/75 lg:bg-gradient-to-r lg:from-[#FAFBFD] lg:via-[#FAFBFD]/92 lg:via-44% lg:to-transparent"
+            class="absolute inset-0 bg-gradient-to-t from-[#FAFBFD]/95 via-[#FAFBFD]/88 to-[#FAFBFD]/75 lg:bg-gradient-to-r lg:from-[#FAFBFD] lg:via-[#FAFBFD]/94 lg:via-45% lg:to-transparent"
             aria-hidden="true"
           ></div>
 
-          <!-- Foreground Editorial Copy -->
-          <div class="relative z-10 w-full max-w-2xl px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20">
+          <!-- Foreground Unified Synthesis Copy -->
+          <div
+            class="relative z-10 w-full max-w-xl lg:max-w-[590px] px-6 py-12 sm:px-10 sm:py-14 lg:px-14 lg:py-16"
+          >
             <p
-              class="text-xs sm:text-sm font-medium tracking-wide text-blue-700 mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1"
+              class="text-xs sm:text-sm font-medium tracking-wide text-blue-700 mb-4 flex flex-wrap items-center gap-x-2.5 gap-y-1"
             >
               <span>AIK Soluciones Estratégicas</span>
               <span class="text-slate-300" aria-hidden="true">|</span>
-              <span class="text-violet-700">Ecosistemas Educativos en Evolución</span>
+              <span class="text-violet-700">El propósito de formar</span>
             </p>
 
             <h1
-              class="font-display font-bold tracking-tight text-slate-950 text-[clamp(2rem,3.8vw,3.35rem)] leading-[1.12] [text-wrap:balance]"
+              class="font-display font-bold tracking-tight text-slate-950 text-[clamp(2rem,3.8vw,3.3rem)] leading-[1.12] [text-wrap:balance]"
             >
               La formación que renueva, mejora y transforma los ecosistemas educativos.
             </h1>
 
-            <p
-              class="mt-6 text-base sm:text-[17px] leading-[1.65] text-slate-700 max-w-xl"
-            >
-              Impulsamos a docentes y escuelas a evolucionar desde la práctica. A través de rutas
-              formativas diseñadas para crear valor real, integramos y aplicamos inteligencia
-              artificial, software y hardware como herramientas al servicio de nuevas ideas, mejores
-              dinámicas y comunidades educativas más vivas.
+            <p class="mt-5 text-base sm:text-[17px] leading-[1.65] text-slate-700 max-w-xl">
+              Los ecosistemas educativos cambian cuando quienes los sostienen adquieren nuevas
+              capacidades para proponer. En AIK ponemos la formación en el centro para que docentes
+              y escuelas repiensen su práctica, creen soluciones propias e integren inteligencia
+              artificial, software y hardware como herramientas concretas dentro y fuera del aula.
             </p>
 
-            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <div class="mt-7 flex flex-wrap items-center gap-3.5">
               <a
                 href="#programas"
                 class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm sm:text-base font-medium text-white shadow-sm hover:bg-blue-700 transition-colors duration-200 whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
@@ -78,7 +79,10 @@ import {HERO_IMAGE} from '../data/aik-content';
                 (click)="requestInstitutionChat.emit()"
                 class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/95 px-5 py-3 text-sm sm:text-base font-medium text-slate-800 hover:bg-slate-50 hover:border-slate-400 transition-colors duration-200 whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
               >
-                <mat-icon class="!text-[18px] !w-[18px] !h-[18px] text-violet-600" aria-hidden="true">
+                <mat-icon
+                  class="!text-[18px] !w-[18px] !h-[18px] text-violet-600"
+                  aria-hidden="true"
+                >
                   chat_bubble_outline
                 </mat-icon>
                 <span>Conversar sobre mi institución</span>
@@ -86,6 +90,45 @@ import {HERO_IMAGE} from '../data/aik-content';
             </div>
           </div>
         </div>
+
+        <!-- Integrated 3-Pillar Purpose Synthesis Strip -->
+        <dl
+          id="proposito"
+          class="mt-8 pt-8 border-t border-slate-200/80 grid md:grid-cols-3 gap-6 lg:gap-10"
+        >
+          <div>
+            <dt class="font-display text-sm sm:text-base font-bold text-slate-950 flex items-center gap-2">
+              <span class="text-xs font-semibold text-blue-700 tabular-nums">01</span>
+              <span>Personas en el centro</span>
+            </dt>
+            <dd class="mt-1.5 text-sm leading-relaxed text-slate-600">
+              Acompañamos a docentes y equipos directivos para repensar su quehacer, mejorar procesos
+              y abrir nuevas oportunidades de crecimiento.
+            </dd>
+          </div>
+
+          <div>
+            <dt class="font-display text-sm sm:text-base font-bold text-slate-950 flex items-center gap-2">
+              <span class="text-xs font-semibold text-violet-700 tabular-nums">02</span>
+              <span>Herramientas prácticas integradas</span>
+            </dt>
+            <dd class="mt-1.5 text-sm leading-relaxed text-slate-600">
+              Inteligencia artificial, software y hardware dejan de ser recursos aislados y se
+              convierten en medios reales al servicio del aprendizaje.
+            </dd>
+          </div>
+
+          <div>
+            <dt class="font-display text-sm sm:text-base font-bold text-slate-950 flex items-center gap-2">
+              <span class="text-xs font-semibold text-blue-700 tabular-nums">03</span>
+              <span>Soluciones propias y sostenibles</span>
+            </dt>
+            <dd class="mt-1.5 text-sm leading-relaxed text-slate-600">
+              Cada educador y cada escuela aprende a transformar sus ideas en dinámicas vivas,
+              replicables y con identidad institucional.
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
   `,

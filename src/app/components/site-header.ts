@@ -30,7 +30,7 @@ import {BRAND_LOGO, NAV_LINKS} from '../data/aik-content';
         <!-- Zone 2: Clean single-line navigation links (Desktop) -->
         <nav
           aria-label="Navegación principal"
-          class="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-600"
+          class="hidden xl:flex items-center gap-4 2xl:gap-5 text-[13px] 2xl:text-sm font-medium text-slate-600"
         >
           @for (item of navLinks; track item.href) {
             <a

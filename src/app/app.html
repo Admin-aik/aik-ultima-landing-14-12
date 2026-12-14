@@ -3,16 +3,15 @@
 
   <main class="flex-1">
     <app-hero-section (requestInstitutionChat)="openInstitutionalConsultation()" />
-    <app-purpose-section />
-    <app-methodology-section />
-    <app-programs-section
+    <app-formation-ecosystem-section
       (selectProgram)="onProgramSelected($event)"
       (selectEcosystemTopic)="onEcosystemTopicSelected($event)"
     />
-    <app-profiles-section (selectProfile)="onProfileSelected($event)" />
+    <app-retired-teachers-section (applyCourse)="onRetiredTeacherApply($event)" />
     <app-contact-section
       [preselectedProfile]="selectedProfile()"
       [preselectedProgram]="selectedProgram()"
+      [preselectedSpecialty]="selectedSpecialty()"
       [selectionTick]="selectionTick()"
     />
   </main>

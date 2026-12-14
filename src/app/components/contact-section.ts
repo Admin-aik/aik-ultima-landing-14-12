@@ -18,16 +18,13 @@ import {MatIconModule} from '@angular/material/icon';
 import {firstValueFrom} from 'rxjs';
 import {CONTACT_DETAILS, ProgramLevel} from '../data/aik-content';
 
-export type ContactProfileOption =
-  | 'docentes'
-  | 'jubilados'
-  | 'escuelas'
-  | 'coordinacion';
+export type ContactProfileOption = 'docentes' | 'escuelas' | 'jubilados';
 export type ContactProgramOption =
   | ProgramLevel['id']
   | 'institucional'
   | 'cifraflow'
-  | 'certificaciones';
+  | 'certificaciones'
+  | 'formacion-formadores';
 
 interface SubmittedSummary {
   name: string;
@@ -49,7 +46,7 @@ interface SubmittedSummary {
           <!-- Left Column: Direct Contact Channels -->
           <div class="lg:col-span-5">
             <p class="text-xs font-medium tracking-wide text-slate-500 mb-3">
-              05 · Contacto
+              03 · Contacto y postulación
             </p>
 
             <h2
@@ -59,8 +56,9 @@ interface SubmittedSummary {
             </h2>
 
             <p class="mt-5 text-base sm:text-[17px] leading-[1.7] text-slate-600">
-              Ya sea que busque impulsar su propio crecimiento como educador o renovar la propuesta
-              formativa de su institución, diseñemos juntos el siguiente paso.
+              Ya sea que busque impulsar su propio crecimiento como educador, renovar la propuesta
+              formativa de su institución o postular su curso como docente jubilado, diseñemos
+              juntos el siguiente paso.
             </p>
 
             <div class="mt-10 divide-y divide-slate-200/80 border-y border-slate-200/80">
@@ -252,10 +250,9 @@ interface SubmittedSummary {
                         formControlName="profile"
                         class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-colors min-h-[44px]"
                       >
-                        <option value="escuelas">Institución / Colegio</option>
-                        <option value="docentes">Docente / Educador</option>
-                        <option value="jubilados">Docente jubilado / Mentor</option>
-                        <option value="coordinacion">Coordinación Académica</option>
+                        <option value="docentes">Soy Docente</option>
+                        <option value="escuelas">Represento a una Escuela / Institución</option>
+                        <option value="jubilados">Soy Docente Jubilado / Formador</option>
                       </select>
                     </div>
 
@@ -275,7 +272,10 @@ interface SubmittedSummary {
                         <option value="cifraflow">
                           CifraFlow: Educación Financiera Gamificada (niños, jóvenes y adultos)
                         </option>
-                        <option value="certificaciones">Certificaciones y Propósito Docente</option>
+                        <option value="certificaciones">Certificaciones para Docentes</option>
+                        <option value="formacion-formadores">
+                          Postulación de curso — Formación para Formadores
+                        </option>
                       </select>
                     </div>
                   </div>
@@ -285,14 +285,14 @@ interface SubmittedSummary {
                       for="contact-institution"
                       class="block text-sm font-medium text-slate-800 mb-1.5"
                     >
-                      Institución educativa o área docente
+                      Especialidad, curso a dictar o institución educativa
                       <span class="font-normal text-slate-500">(opcional)</span>
                     </label>
                     <input
                       id="contact-institution"
                       type="text"
                       formControlName="institution"
-                      placeholder="Nombre del colegio, unidad educativa o especialidad"
+                      placeholder="Nombre del colegio, área docente o curso/oficio que deseas dictar"
                       class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-colors min-h-[44px]"
                     />
                   </div>
@@ -356,6 +356,7 @@ export class ContactSection {
 
   readonly preselectedProfile = input<ContactProfileOption>('escuelas');
   readonly preselectedProgram = input<ContactProgramOption>('institucional');
+  readonly preselectedSpecialty = input<string>('');
   readonly selectionTick = input<number>(0);
 
   readonly isSubmitting = signal(false);
@@ -401,11 +402,13 @@ export class ContactSection {
       const tick = this.selectionTick();
       const profile = this.preselectedProfile();
       const program = this.preselectedProgram();
+      const specialty = this.preselectedSpecialty();
       if (tick > 0) {
         this.submittedSummary.set(null);
         this.contactForm.patchValue({
           profile,
           program,
+          ...(specialty ? {institution: specialty} : {}),
         });
       }
     });
@@ -469,13 +472,11 @@ export class ContactSection {
   private formatProfileLabel(profile: ContactProfileOption): string {
     switch (profile) {
       case 'docentes':
-        return 'Docente / Educador';
+        return 'Soy Docente';
       case 'jubilados':
-        return 'Docente jubilado / Mentor';
-      case 'coordinacion':
-        return 'Coordinación Académica';
+        return 'Soy Docente Jubilado / Formador';
       default:
-        return 'Institución / Colegio';
+        return 'Represento a una Escuela / Institución';
     }
   }
 
@@ -490,7 +491,9 @@ export class ContactSection {
       case 'cifraflow':
         return 'CifraFlow: Educación Financiera Gamificada (niños, jóvenes y adultos)';
       case 'certificaciones':
-        return 'Certificaciones y Propósito Docente';
+        return 'Certificaciones para Docentes';
+      case 'formacion-formadores':
+        return 'Postulación de curso — Formación para Formadores';
       default:
         return 'Diagnóstico institucional a la medida';
     }

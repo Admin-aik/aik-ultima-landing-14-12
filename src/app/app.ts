@@ -1,15 +1,9 @@
 import {DOCUMENT} from '@angular/common';
 import {ChangeDetectionStrategy, Component, inject, signal} from '@angular/core';
-import {
-  ContactProfileOption,
-  ContactProgramOption,
-  ContactSection,
-} from './components/contact-section';
+import {ContactProfileOption, ContactProgramOption, ContactSection} from './components/contact-section';
+import {FormationEcosystemSection} from './components/formation-ecosystem-section';
 import {HeroSection} from './components/hero-section';
-import {MethodologySection} from './components/methodology-section';
-import {ProfilesSection} from './components/profiles-section';
-import {ProgramsSection} from './components/programs-section';
-import {PurposeSection} from './components/purpose-section';
+import {RetiredTeachersSection} from './components/retired-teachers-section';
 import {SiteFooter} from './components/site-footer';
 import {SiteHeader} from './components/site-header';
 import {EcosystemValueAdd, ProgramLevel} from './data/aik-content';
@@ -19,10 +13,8 @@ import {EcosystemValueAdd, ProgramLevel} from './data/aik-content';
   imports: [
     SiteHeader,
     HeroSection,
-    PurposeSection,
-    MethodologySection,
-    ProgramsSection,
-    ProfilesSection,
+    FormationEcosystemSection,
+    RetiredTeachersSection,
     ContactSection,
     SiteFooter,
   ],
@@ -35,44 +27,40 @@ export class App {
 
   readonly selectedProfile = signal<ContactProfileOption>('escuelas');
   readonly selectedProgram = signal<ContactProgramOption>('institucional');
+  readonly selectedSpecialty = signal<string>('');
   readonly selectionTick = signal(0);
 
   openInstitutionalConsultation(): void {
     this.selectedProfile.set('escuelas');
     this.selectedProgram.set('institucional');
+    this.selectedSpecialty.set('');
     this.selectionTick.update((n) => n + 1);
     this.scrollToContact();
   }
 
   onProgramSelected(programId: ProgramLevel['id']): void {
     this.selectedProgram.set(programId);
-    this.selectionTick.update((n) => n + 1);
-    this.scrollToContact();
-  }
-
-  onProfileSelected(profile: 'docentes' | 'jubilados' | 'escuelas'): void {
-    this.selectedProfile.set(profile);
-    if (profile === 'escuelas') {
-      this.selectedProgram.set('institucional');
-    } else if (profile === 'jubilados') {
-      this.selectedProgram.set('certificaciones');
-    } else {
-      this.selectedProgram.set('nivel-1');
-    }
+    this.selectedSpecialty.set('');
     this.selectionTick.update((n) => n + 1);
     this.scrollToContact();
   }
 
   onEcosystemTopicSelected(topic: EcosystemValueAdd['id']): void {
-    if (topic === 'jubilados') {
-      this.selectedProfile.set('jubilados');
-      this.selectedProgram.set('certificaciones');
-    } else if (topic === 'certificaciones') {
+    if (topic === 'certificaciones') {
       this.selectedProfile.set('docentes');
       this.selectedProgram.set('certificaciones');
     } else {
       this.selectedProgram.set('cifraflow');
     }
+    this.selectedSpecialty.set('');
+    this.selectionTick.update((n) => n + 1);
+    this.scrollToContact();
+  }
+
+  onRetiredTeacherApply(areaTitle: string): void {
+    this.selectedProfile.set('jubilados');
+    this.selectedProgram.set('formacion-formadores');
+    this.selectedSpecialty.set(areaTitle);
     this.selectionTick.update((n) => n + 1);
     this.scrollToContact();
   }

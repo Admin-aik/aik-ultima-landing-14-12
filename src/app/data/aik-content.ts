@@ -29,21 +29,8 @@ export interface ProgramLevel {
   durationHint: string;
 }
 
-export interface ProfileTrack {
-  id: 'docentes' | 'jubilados' | 'escuelas';
-  label: string;
-  audienceTag: string;
-  headline: string;
-  description: string;
-  keyPoints: {
-    title: string;
-    detail: string;
-  }[];
-  ctaLabel: string;
-}
-
 export interface EcosystemValueAdd {
-  id: 'cifraflow' | 'certificaciones' | 'jubilados';
+  id: 'cifraflow' | 'certificaciones';
   kicker: string;
   title: string;
   description: string;
@@ -51,22 +38,42 @@ export interface EcosystemValueAdd {
   ctaLabel: string;
 }
 
+export interface FormadoresStep {
+  step: string;
+  title: string;
+  description: string;
+}
+
+export interface TradeCategory {
+  id:
+    | 'gastronomia'
+    | 'textil'
+    | 'tecnologia'
+    | 'administracion'
+    | 'oficios'
+    | 'recreacion';
+  index: string;
+  shortLabel: string;
+  title: string;
+  courses: string[];
+}
+
 export const NAV_LINKS: NavLinkItem[] = [
   {label: 'El propósito de formar', href: '#proposito'},
   {label: 'Cómo lo hacemos', href: '#como-lo-hacemos'},
   {label: 'Programas', href: '#programas'},
-  {label: 'Para docentes y escuelas', href: '#perfiles'},
+  {label: 'Docentes Jubilados', href: '#docentes-jubilados'},
   {label: 'Contacto', href: '#contacto'},
 ];
 
 export const HERO_IMAGE = {
-  src: '/assets/images/hero_docente_venezuela_1797236690159.jpg',
-  alt: 'Docente venezolana adulta liderando una sesión formativa con laptop, prototipo STEAM y pantalla interactiva junto a un colega',
+  src: '/assets/images/hero_aula_caracas_1797243688419.jpg',
+  alt: 'Docentes venezolanos colaborando en un aula luminosa en Caracas con vista a las montañas del Ávila, con laptop, prototipos STEAM y pantalla interactiva',
 };
 
-export const PURPOSE_IMAGE = {
-  src: '/assets/images/proposito_venezuela_1797236367286.jpg',
-  alt: 'Educadores y directivos venezolanos reunidos en un taller formativo con materiales didácticos y módulos digitales sobre la mesa',
+export const RETIRED_TEACHER_IMAGE = {
+  src: '/assets/images/docente_jubilada_taller_1797243690570.jpg',
+  alt: 'Docente venezolana experimentada con cabello canoso guiando un taller práctico con laptop, cuadernos y materiales de oficio junto a participantes',
 };
 
 export const BRAND_LOGO = {
@@ -100,7 +107,7 @@ export const TRIAD_TOOLS: TriadTool[] = [
     title: 'Software y Entornos Digitales',
     subtitle: 'Continuidad y experiencias conectadas',
     description:
-      'Aplicamos simuladores, plataformas interactivas y soluciones como Edutech Connect y CifraFlow: Educación Financiera Gamificada (para niños, jóvenes y adultos) para gestionar experiencias conectadas y con continuidad más allá de una clase puntual.',
+      'Aplicamos simuladores, plataformas interactivas y soluciones como Edutech Connect y CifraFlow: Educación Financiera Gamificada (para niños, jóvenes y adultos) para que docentes y centros educativos gestionen experiencias dinámicas, conectadas y con continuidad más allá de una clase puntual.',
     imageUrl: '/assets/images/software_venezuela_1797236369187.jpg',
     imageAlt:
       'Dos educadores venezolanos revisando simulaciones interactivas y un panel conectado en tablet y monitor dentro de un aula moderna',
@@ -157,7 +164,7 @@ export const PROGRAM_LEVELS: ProgramLevel[] = [
     title: 'Diseño de Experiencias y Proyectos',
     focusGoal: 'Mejorar las dinámicas de aula e institucionales',
     summary:
-      'Integración de IA + Software (simuladores, Edutech Connect y CifraFlow: Educación Financiera Gamificada) para crear rutas y retos aplicados.',
+      'Integración de IA + Software (simuladores, plataformas interactivas, Edutech Connect y CifraFlow: Educación Financiera Gamificada) para crear rutas y retos aplicados.',
     toolsLine: 'IA aplicada · Edutech Connect · CifraFlow',
     deliverables: [
       'Diseño de retos y proyectos con seguimiento continuo en plataformas',
@@ -165,7 +172,7 @@ export const PROGRAM_LEVELS: ProgramLevel[] = [
       'Estandarización de dinámicas conectadas a través de Edutech Connect',
     ],
     idealFor: 'Equipos docentes y departamentos académicos que buscan continuidad',
-    durationHint: 'Ruta intermedia · Enfoque en proyectos y CifraFlow',
+    durationHint: 'Ruta intermedia · Enfoque en proyectos y entornos conectados',
   },
   {
     id: 'nivel-3',
@@ -173,7 +180,7 @@ export const PROGRAM_LEVELS: ProgramLevel[] = [
     title: 'Laboratorios Vivos y Ecosistema',
     focusGoal: 'Transformar espacios y consolidar iniciativas con identidad propia',
     summary:
-      'Articulación completa de IA + Software (Edutech Connect y CifraFlow: Educación Financiera Gamificada) + Hardware (pantallas interactivas, prototipos STEAM y VR) en entornos demostrativos.',
+      'Articulación completa de IA + Software (Edutech Connect y CifraFlow) + Hardware (pantallas interactivas, prototipos STEAM y VR) en entornos demostrativos.',
     motto: '«Aprender haciendo para transformar el entorno real»',
     toolsLine: 'IA + Edutech Connect · CifraFlow · STEAM y VR',
     deliverables: [
@@ -189,7 +196,7 @@ export const PROGRAM_LEVELS: ProgramLevel[] = [
 export const ECOSYSTEM_VALUE_ADDS: EcosystemValueAdd[] = [
   {
     id: 'cifraflow',
-    kicker: 'Ecosistema aplicado',
+    kicker: 'Ecosistema aplicado · Para niños, jóvenes y adultos',
     title: 'CifraFlow: Educación Financiera Gamificada (para niños, jóvenes y adultos)',
     description:
       'Incorporamos CifraFlow como una experiencia de Educación Financiera Gamificada diseñada para niños, jóvenes y adultos. A través de retos dinámicos y simulaciones prácticas, cada participante aprende a planificar presupuestos, gestionar proyectos y tomar decisiones económicas reales.',
@@ -202,10 +209,10 @@ export const ECOSYSTEM_VALUE_ADDS: EcosystemValueAdd[] = [
   },
   {
     id: 'certificaciones',
-    kicker: 'Valor agregado',
+    kicker: 'Valor agregado para educadores',
     title: 'Certificaciones para Docentes',
     description:
-      'Cada ruta formativa ofrece certificaciones que acreditan las competencias desarrolladas en inteligencia artificial aplicada, entornos digitales como Edutech Connect y CifraFlow Financiero, y experiencias prácticas STEAM.',
+      'Cada ruta formativa ofrece certificaciones que acreditan las competencias desarrolladas en inteligencia artificial aplicada, entornos digitales como Edutech Connect y CifraFlow, y experiencias prácticas STEAM, fortaleciendo la proyección profesional de cada docente.',
     highlights: [
       'Acreditación progresiva por niveles de dominio práctico',
       'Respaldo curricular para crecimiento profesional y liderazgo',
@@ -213,101 +220,111 @@ export const ECOSYSTEM_VALUE_ADDS: EcosystemValueAdd[] = [
     ],
     ctaLabel: 'Consultar certificaciones',
   },
+];
+
+export const FORMADORES_STEPS: FormadoresStep[] = [
   {
-    id: 'jubilados',
-    kicker: 'Valor agregado',
-    title: 'Propósito para Docentes Jubilados',
+    step: '01',
+    title: 'Actualización y Empaquetado del Saber',
     description:
-      'La vocación y la experiencia de quienes han dedicado su vida al aula siguen siendo indispensables. Creamos espacios de formación y propósito para que los docentes jubilados transformen su trayectoria en mentoría, proyectos propios y asesoría activa.',
-    highlights: [
-      'Reconexión activa con herramientas actuales de IA y entornos digitales',
-      'Rutas de mentoría intergeneracional y acompañamiento escolar',
-      'Autonomía para impulsar talleres, consultorías y educación financiera',
-    ],
-    ctaLabel: 'Conocer ruta para jubilados',
+      'Uso de inteligencia artificial y metodologías activas para organizar su experiencia en módulos y talleres claros y atractivos.',
+  },
+  {
+    step: '02',
+    title: 'Integración de Software y Recursos Digitales',
+    description:
+      'Uso de nuestra plataforma educativa, entornos virtuales y simuladores para dictar clases en vivo, híbridas o bajo demanda.',
+  },
+  {
+    step: '03',
+    title: 'Respaldo de Espacios y Hardware',
+    description:
+      'Acceso a laboratorios, pantallas interactivas y equipamiento práctico para demostraciones presenciales de alto valor.',
+  },
+  {
+    step: '04',
+    title: 'Vitrina y Monetización Directa',
+    description:
+      'Publicación de su oferta en el ecosistema AIK para conectar con colegios, jóvenes y adultos y generar ingresos por cada cohorte o mentoría.',
   },
 ];
 
-export const PROFILE_TRACKS: Record<'docentes' | 'jubilados' | 'escuelas', ProfileTrack> = {
-  docentes: {
-    id: 'docentes',
-    label: 'Para Docentes',
-    audienceTag: 'Crecimiento profesional y certificación',
-    headline: 'Amplía tu horizonte profesional a través de la formación aplicada',
-    description:
-      'Tu experiencia en el aula es el punto de partida para crear propuestas con mayor alcance. A través de nuestras rutas formativas certificadas aprendes a integrar inteligencia artificial, CifraFlow Financiero, software y recursos físicos para diseñar iniciativas propias y liderar proyectos de innovación.',
-    keyPoints: [
-      {
-        title: 'Certificaciones con respaldo práctico',
-        detail:
-          'Acredita tus competencias en IA aplicada, CifraFlow (Educación Financiera Gamificada), simuladores y recursos STEAM.',
-      },
-      {
-        title: 'De herramientas estándar a soluciones propias',
-        detail:
-          'Pasa de replicar actividades genéricas a diseñar experiencias pedagógicas y financieras con autoría propia.',
-      },
-      {
-        title: 'Proyectos estructurados y replicables',
-        detail:
-          'Convierte tus ideas de aula en iniciativas documentadas, demostrables y escalables dentro y fuera de tu centro.',
-      },
+export const TRADE_CATEGORIES: TradeCategory[] = [
+  {
+    id: 'gastronomia',
+    index: '01',
+    shortLabel: 'Gastronomía y Panadería',
+    title: 'Gastronomía, Panadería y Procesamiento Artesanal',
+    courses: [
+      'Panes y masas básicas de pastelería',
+      'Chocolatería y transformación del cacao',
+      'Cocina básica e internacional',
+      'Técnicas de salsas',
+      'Higiene y manipulación de alimentos',
     ],
-    ctaLabel: 'Consultar ruta para docentes',
   },
-  jubilados: {
-    id: 'jubilados',
-    label: 'Docentes Jubilados',
-    audienceTag: 'Propósito activo y mentoría educativa',
-    headline: 'Convierte tu experiencia docente en un nuevo propósito formativo y productivo',
-    description:
-      'El retiro del aula tradicional no significa el fin del aporte educativo. Acompañamos a docentes jubilados a actualizar sus herramientas con inteligencia artificial, CifraFlow (Educación Financiera Gamificada para niños, jóvenes y adultos) y metodologías prácticas para seguir guiando comunidades, mentorizar colegas e impulsar iniciativas propias.',
-    keyPoints: [
-      {
-        title: 'Actualización amigable en IA y entorno digital',
-        detail:
-          'Aprende paso a paso a usar herramientas digitales y CifraFlow Financiero sin tecnicismos ni barreras.',
-      },
-      {
-        title: 'Mentoría y acompañamiento a nuevas generaciones',
-        detail:
-          'Aporta tu criterio pedagógico asesorando a docentes jóvenes y equipos directivos en la transformación escolar.',
-      },
-      {
-        title: 'Nuevos proyectos con sentido e independencia',
-        detail:
-          'Estructura talleres, asesorías educativas o programas comunitarios respaldados por certificación AIK.',
-      },
+  {
+    id: 'textil',
+    index: '02',
+    shortLabel: 'Textil y Artesanía',
+    title: 'Textil, Moda y Artesanía Productiva',
+    courses: [
+      'Patronaje y confección de prendas y uniformes',
+      'Tejidos artesanales y elaboración de bolsos',
+      'Diseño y modelado básico de calzado',
+      'Marroquinería',
     ],
-    ctaLabel: 'Explorar propósito para jubilados',
   },
-  escuelas: {
-    id: 'escuelas',
-    label: 'Para Escuelas',
-    audienceTag: 'Transformación institucional',
-    headline: 'Renueva la propuesta de tu colegio formando a quienes lo hacen posible',
-    description:
-      'La verdadera evolución de una institución ocurre cuando su equipo humano sabe cómo aprovechar la tecnología con propósito. Diseñamos procesos de formación institucional donde directivos y docentes integran IA, Edutech Connect, CifraFlow Financiero y hardware STEAM con certificaciones para todo el equipo.',
-    keyPoints: [
-      {
-        title: 'Acompañamiento adaptado al ritmo del centro',
-        detail:
-          'Rutas escalonadas y certificadas diseñadas según la cultura, calendario y madurez digital de cada comunidad.',
-      },
-      {
-        title: 'Coherencia entre formación, plataformas y finanzas educativas',
-        detail:
-          'Articulamos la capacitación docente con Edutech Connect, CifraFlow Financiero, simuladores y recursos físicos.',
-      },
-      {
-        title: 'Diferenciación con laboratorios activos',
-        detail:
-          'Espacios vivos donde estudiantes, docentes y familias perciben una propuesta educativa renovada y sostenible.',
-      },
+  {
+    id: 'tecnologia',
+    index: '03',
+    shortLabel: 'Tecnología e Informática',
+    title: 'Tecnología, Telecomunicaciones e Informática',
+    courses: [
+      'Alfabetización digital aplicada',
+      'Diseño de interfaces y herramientas digitales',
+      'Soporte técnico básico',
+      'Uso productivo de software de oficina e inteligencia artificial',
     ],
-    ctaLabel: 'Conversar sobre mi institución',
   },
-};
+  {
+    id: 'administracion',
+    index: '04',
+    shortLabel: 'Administración y Finanzas',
+    title: 'Administración, Finanzas y Gestión',
+    courses: [
+      'Contabilidad básica y presupuestos',
+      'Administración de pequeñas unidades económicas',
+      'Redacción comercial, ortografía y comunicación efectiva',
+      'Atención al usuario',
+    ],
+  },
+  {
+    id: 'oficios',
+    index: '05',
+    shortLabel: 'Oficios Técnicos',
+    title: 'Oficios Técnicos, Mantenimiento e Industria',
+    courses: [
+      'Electricidad básica residencial',
+      'Principios de refrigeración y climatización',
+      'Lectura e interpretación de planos',
+      'Seguridad y salud laboral',
+      'Mantenimiento preventivo',
+    ],
+  },
+  {
+    id: 'recreacion',
+    index: '06',
+    shortLabel: 'Recreación y Turismo',
+    title: 'Recreación, Bienestar y Turismo Local',
+    courses: [
+      'Juegos como herramientas de aprendizaje',
+      'Actividades recreativas y socioemocionales para el adulto mayor',
+      'Guiatura de grupos, ceremonial y protocolo',
+      'Turismo local y patrimonio',
+    ],
+  },
+];
 
 export const CONTACT_DETAILS = {
   institutionalEmail: 'aiksolucionesca@gmail.com',
