@@ -88,6 +88,20 @@ import {HERO_IMAGE} from '../data/aik-content';
                 </mat-icon>
                 <span>Conversar sobre mi institución</span>
               </button>
+
+              <button
+                type="button"
+                (click)="openMarketplace.emit()"
+                class="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-700/35 bg-[#DAE9E1] px-5 py-3 text-sm sm:text-base font-medium text-emerald-950 hover:bg-[#CCE0D5] hover:border-emerald-700/55 transition-colors duration-200 whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
+              >
+                <mat-icon
+                  class="!text-[18px] !w-[18px] !h-[18px] text-emerald-800"
+                  aria-hidden="true"
+                >
+                  storefront
+                </mat-icon>
+                <span>Soluciones tangibles y Marketplace</span>
+              </button>
             </div>
           </div>
         </div>
@@ -99,4 +113,5 @@ export class HeroSection {
   readonly heroImage = HERO_IMAGE;
   readonly imageError = signal(false);
   readonly requestInstitutionChat = output<void>();
+  readonly openMarketplace = output<void>();
 }

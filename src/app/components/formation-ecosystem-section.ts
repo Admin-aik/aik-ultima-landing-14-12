@@ -81,7 +81,7 @@ type ProgramFilter = 'all' | ProgramLevel['id'];
                   {{ tool.description }}
                 </p>
 
-                <div class="mt-5 pt-3.5 border-t border-slate-300/75">
+                <div class="mt-5 pt-3.5 border-t border-slate-300/75 flex flex-wrap items-center justify-between gap-2.5">
                   <button
                     type="button"
                     (click)="selectTool(tool.id)"
@@ -102,6 +102,19 @@ type ProgramFilter = 'all' | ProgramLevel['id'];
                       {{ selectedToolId() === tool.id ? 'check' : 'arrow_forward' }}
                     </mat-icon>
                   </button>
+
+                  @if (tool.id === 'hardware') {
+                    <button
+                      type="button"
+                      (click)="openMarketplace.emit()"
+                      class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-700/35 bg-white/90 px-3 py-1.5 text-xs font-semibold text-emerald-900 hover:bg-emerald-700 hover:border-emerald-700 hover:text-white transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                    >
+                      <mat-icon class="!text-[15px] !w-[15px] !h-[15px]" aria-hidden="true">
+                        storefront
+                      </mat-icon>
+                      <span>Soluciones tangibles y Marketplace</span>
+                    </button>
+                  }
                 </div>
               </div>
             </article>
@@ -305,6 +318,7 @@ export class FormationEcosystemSection {
 
   readonly selectProgram = output<ProgramLevel['id']>();
   readonly selectEcosystemTopic = output<EcosystemValueAdd['id']>();
+  readonly openMarketplace = output<void>();
 
   readonly activeTool = computed(() =>
     this.tools.find((item) => item.id === this.selectedToolId()),

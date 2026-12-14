@@ -334,3 +334,147 @@ export const CONTACT_DETAILS = {
   whatsappHref: 'https://wa.me/584265425290',
   domain: 'aiksoluciones.com',
 };
+
+export type MarketplaceCategory = 'tablets' | 'minipc' | 'interactivos' | 'servicio-tecnico';
+
+export interface MarketplaceItem {
+  id: string;
+  category: MarketplaceCategory;
+  categoryLabel: string;
+  icon: string;
+  name: string;
+  subtitle: string;
+  description: string;
+  specs: string[];
+  surfaceClass: string;
+  ctaLabel: string;
+}
+
+export const MARKETPLACE_CONTACT = {
+  phoneDisplay: '+58 414-2011849',
+  phoneHref: 'tel:+584142011849',
+  whatsappHref: 'https://wa.me/584142011849',
+};
+
+export const MARKETPLACE_ITEMS: MarketplaceItem[] = [
+  {
+    id: 'tablet-aula-10',
+    category: 'tablets',
+    categoryLabel: 'Tablets',
+    icon: 'tablet_mac',
+    name: 'Tablet Educativa 10.1" Aula',
+    subtitle: 'Para estudiantes, lectura y entornos interactivos',
+    description:
+      'Equipo ágil y resistente pensado para dinámicas en clase, lectura digital, plataformas educativas y prácticas con CifraFlow.',
+    specs: [
+      'Pantalla IPS 10.1" HD antirreflejo · 4 GB RAM / 64 GB',
+      'Funda protectora reforzada y batería de larga jornada',
+      'Lista para plataformas web y aplicaciones educativas AIK',
+    ],
+    surfaceClass: 'bg-[#DCE7F0]',
+    ctaLabel: 'Consultar tablet',
+  },
+  {
+    id: 'tablet-docente-11',
+    category: 'tablets',
+    categoryLabel: 'Tablets',
+    icon: 'tablet_android',
+    name: 'Tablet Pro 11" para Docentes',
+    subtitle: 'Movilidad, planificación con IA y control en vivo',
+    description:
+      'Herramienta ligera para docentes y coordinadores que diseñan recursos con inteligencia artificial y proyectan contenidos en el aula.',
+    specs: [
+      'Pantalla 11" 2K · 8 GB RAM / 128 GB expandible',
+      'Compatible con lápiz digital y teclado portátil',
+      'Conexión inalámbrica rápida hacia pantallas interactivas',
+    ],
+    surfaceClass: 'bg-[#ECEFF3]',
+    ctaLabel: 'Consultar tablet',
+  },
+  {
+    id: 'minipc-aula-esencial',
+    category: 'minipc',
+    categoryLabel: 'Mini PC',
+    icon: 'desktop_windows',
+    name: 'Mini PC Compacta Aula & Gestión',
+    subtitle: 'Estación silenciosa de bajo consumo eléctrico',
+    description:
+      'Computador ultracompacto ideal para escritorios docentes, direcciones escolares, cajas administrativas y puntos de consulta.',
+    specs: [
+      'Procesador Intel N100 · 8 GB RAM · SSD NVMe 256 GB',
+      'Doble salida HDMI 4K · Wi-Fi y puerto Gigabit Ethernet',
+      'Montaje VESA discreto detrás de monitores o pantallas',
+    ],
+    surfaceClass: 'bg-[#DAE9E1]',
+    ctaLabel: 'Consultar Mini PC',
+  },
+  {
+    id: 'minipc-lab-steam',
+    category: 'minipc',
+    categoryLabel: 'Mini PC',
+    icon: 'memory',
+    name: 'Mini PC Pro Laboratorio STEAM',
+    subtitle: 'Alto rendimiento compacto para laboratorios vivos',
+    description:
+      'Pensada para programación, simuladores educativos, edición multimedia, herramientas de IA y aulas tecnológicas de alto flujo.',
+    specs: [
+      'Procesador Ryzen 5 / Core i5 · 16 GB RAM · SSD 512 GB',
+      'Soporte multipantalla 4K y puertos USB-C / USB 3.2',
+      'Preparada para trabajo continuo en laboratorios escolares',
+    ],
+    surfaceClass: 'bg-[#DCE7F0]',
+    ctaLabel: 'Consultar Mini PC',
+  },
+  {
+    id: 'estacion-interactiva-tactil',
+    category: 'interactivos',
+    categoryLabel: 'Pantallas y Mesas Táctiles',
+    icon: 'touch_app',
+    name: 'Pantalla y Mesa Interactiva Colaborativa',
+    subtitle: 'Superficies táctiles para trabajo en equipo',
+    description:
+      'Soluciones táctiles multipunto que integran Mini PC y tablets en el aula para demostraciones en vivo y proyectos STEAM.',
+    specs: [
+      'Panel táctil multipunto 4K con vidrio templado',
+      'Pizarra digital integrada y proyección inalámbrica',
+      'Compatible con módulos de hardware y realidad virtual',
+    ],
+    surfaceClass: 'bg-[#ECEFF3]',
+    ctaLabel: 'Consultar solución',
+  },
+  {
+    id: 'servicio-tecnico-equipos',
+    category: 'servicio-tecnico',
+    categoryLabel: 'Servicio Técnico',
+    icon: 'build',
+    name: 'Diagnóstico y Reparación de Tablets y Mini PC',
+    subtitle: 'Mantenimiento preventivo y correctivo especializado',
+    description:
+      'Revisión técnica integral para extender la vida útil de tablets, Mini PC, laptops y equipos de trabajo docente o personal.',
+    specs: [
+      'Reparación de pantallas, baterías y puertos de carga',
+      'Limpieza interna, cambio de pasta térmica y ampliación SSD/RAM',
+      'Optimización de sistema operativo y respaldo de datos',
+    ],
+    surfaceClass: 'bg-[#DAE9E1]',
+    ctaLabel: 'Solicitar servicio técnico',
+  },
+  {
+    id: 'servicio-tecnico-institucional',
+    category: 'servicio-tecnico',
+    categoryLabel: 'Servicio Técnico',
+    icon: 'engineering',
+    name: 'Soporte Técnico e Instalación para Escuelas',
+    subtitle: 'Puesta a punto de aulas y laboratorios tecnológicos',
+    description:
+      'Acompañamiento técnico presencial o remoto para instituciones educativas que requieren habilitar, actualizar o mantener sus equipos.',
+    specs: [
+      'Instalación y cableado de Mini PC, pantallas y redes locales',
+      'Configuración masiva de tablets y perfiles educativos',
+      'Atención directa y seguimiento técnico al +58 414-2011849',
+    ],
+    surfaceClass: 'bg-[#DCE7F0]',
+    ctaLabel: 'Coordinar soporte',
+  },
+];
+

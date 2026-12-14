@@ -1,5 +1,10 @@
-import {ChangeDetectionStrategy, Component} from '@angular/core';
-import {BRAND_LOGO, CONTACT_DETAILS, NAV_LINKS} from '../data/aik-content';
+import {ChangeDetectionStrategy, Component, output} from '@angular/core';
+import {
+  BRAND_LOGO,
+  CONTACT_DETAILS,
+  MARKETPLACE_CONTACT,
+  NAV_LINKS,
+} from '../data/aik-content';
 
 @Component({
   selector: 'app-site-footer',
@@ -11,6 +16,7 @@ import {BRAND_LOGO, CONTACT_DETAILS, NAV_LINKS} from '../data/aik-content';
           <div class="md:col-span-5">
             <a
               href="#inicio"
+              (click)="onNavClick($event, '#inicio')"
               class="inline-flex items-center gap-3 font-display text-lg font-bold tracking-tight text-slate-950"
             >
               <img
@@ -21,7 +27,7 @@ import {BRAND_LOGO, CONTACT_DETAILS, NAV_LINKS} from '../data/aik-content';
               />
               <span>AIK Soluciones Estratégicas</span>
             </a>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600 max-w-sm">
+            <p class="mt-3 text-sm leading-relaxed text-slate-700 max-w-sm">
               Formación aplicada que integra inteligencia artificial, software y hardware para
               renovar y transformar los ecosistemas educativos.
             </p>
@@ -31,15 +37,23 @@ import {BRAND_LOGO, CONTACT_DETAILS, NAV_LINKS} from '../data/aik-content';
             @for (link of navLinks; track link.href) {
               <a
                 [href]="link.href"
-                class="text-sm text-slate-600 hover:text-slate-950 transition-colors w-fit"
+                (click)="onNavClick($event, link.href)"
+                class="text-sm text-slate-700 hover:text-slate-950 transition-colors w-fit"
               >
                 {{ link.label }}
               </a>
             }
+            <button
+              type="button"
+              (click)="openMarketplace.emit()"
+              class="text-left text-sm font-medium text-emerald-800 hover:text-emerald-950 transition-colors w-fit cursor-pointer"
+            >
+              Soluciones tangibles y Marketplace
+            </button>
           </nav>
 
-          <div class="md:col-span-3 space-y-2 text-sm text-slate-600">
-            <p class="font-medium text-slate-900">{{ contact.domain }}</p>
+          <div class="md:col-span-3 space-y-2 text-sm text-slate-700">
+            <p class="font-medium text-slate-950">{{ contact.domain }}</p>
             <p>
               <a
                 [href]="'mailto:' + contact.institutionalEmail"
@@ -63,7 +77,17 @@ import {BRAND_LOGO, CONTACT_DETAILS, NAV_LINKS} from '../data/aik-content';
                 rel="noopener noreferrer"
                 class="hover:text-sky-800 transition-colors tabular-nums"
               >
-                {{ contact.phoneDisplay }}
+                Formación: {{ contact.phoneDisplay }}
+              </a>
+            </p>
+            <p>
+              <a
+                [href]="marketplaceContact.whatsappHref"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-emerald-800 transition-colors tabular-nums"
+              >
+                Marketplace y Soporte: {{ marketplaceContact.phoneDisplay }}
               </a>
             </p>
           </div>
@@ -83,4 +107,13 @@ export class SiteFooter {
   readonly brandLogo = BRAND_LOGO;
   readonly navLinks = NAV_LINKS;
   readonly contact = CONTACT_DETAILS;
+  readonly marketplaceContact = MARKETPLACE_CONTACT;
+
+  readonly openMarketplace = output<void>();
+  readonly navigateSection = output<string>();
+
+  onNavClick(event: Event, href: string): void {
+    event.preventDefault();
+    this.navigateSection.emit(href);
+  }
 }

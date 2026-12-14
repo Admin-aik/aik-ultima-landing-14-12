@@ -1,20 +1,36 @@
 <div class="min-h-screen flex flex-col bg-[#E2E8EE] text-slate-900">
-  <app-site-header (requestInstitutionChat)="openInstitutionalConsultation()" />
+  <app-site-header
+    [activeView]="activeView()"
+    (requestInstitutionChat)="openInstitutionalConsultation()"
+    (openMarketplace)="showMarketplace()"
+    (navigateSection)="navigateToSection($event)"
+  />
 
   <main class="flex-1">
-    <app-hero-section (requestInstitutionChat)="openInstitutionalConsultation()" />
-    <app-formation-ecosystem-section
-      (selectProgram)="onProgramSelected($event)"
-      (selectEcosystemTopic)="onEcosystemTopicSelected($event)"
-    />
-    <app-retired-teachers-section (applyCourse)="onRetiredTeacherApply($event)" />
-    <app-contact-section
-      [preselectedProfile]="selectedProfile()"
-      [preselectedProgram]="selectedProgram()"
-      [preselectedSpecialty]="selectedSpecialty()"
-      [selectionTick]="selectionTick()"
-    />
+    @if (activeView() === 'marketplace') {
+      <app-marketplace-section (backToLanding)="showLanding()" />
+    } @else {
+      <app-hero-section
+        (requestInstitutionChat)="openInstitutionalConsultation()"
+        (openMarketplace)="showMarketplace()"
+      />
+      <app-formation-ecosystem-section
+        (selectProgram)="onProgramSelected($event)"
+        (selectEcosystemTopic)="onEcosystemTopicSelected($event)"
+        (openMarketplace)="showMarketplace()"
+      />
+      <app-retired-teachers-section (applyCourse)="onRetiredTeacherApply($event)" />
+      <app-contact-section
+        [preselectedProfile]="selectedProfile()"
+        [preselectedProgram]="selectedProgram()"
+        [preselectedSpecialty]="selectedSpecialty()"
+        [selectionTick]="selectionTick()"
+      />
+    }
   </main>
 
-  <app-site-footer />
+  <app-site-footer
+    (openMarketplace)="showMarketplace()"
+    (navigateSection)="navigateToSection($event)"
+  />
 </div>
