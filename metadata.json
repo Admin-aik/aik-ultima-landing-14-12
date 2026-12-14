@@ -1,0 +1,6 @@
+{
+  "name": "AIK Soluciones Estratégicas",
+  "description": "Formación aplicada en inteligencia artificial, software y hardware para renovar, mejorar y transformar los ecosistemas educativos de docentes y escuelas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

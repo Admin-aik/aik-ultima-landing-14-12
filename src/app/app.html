@@ -1,0 +1,21 @@
+<div class="min-h-screen flex flex-col bg-[#FAFBFD] text-slate-900">
+  <app-site-header (requestInstitutionChat)="openInstitutionalConsultation()" />
+
+  <main class="flex-1">
+    <app-hero-section (requestInstitutionChat)="openInstitutionalConsultation()" />
+    <app-purpose-section />
+    <app-methodology-section />
+    <app-programs-section
+      (selectProgram)="onProgramSelected($event)"
+      (selectEcosystemTopic)="onEcosystemTopicSelected($event)"
+    />
+    <app-profiles-section (selectProfile)="onProfileSelected($event)" />
+    <app-contact-section
+      [preselectedProfile]="selectedProfile()"
+      [preselectedProgram]="selectedProgram()"
+      [selectionTick]="selectionTick()"
+    />
+  </main>
+
+  <app-site-footer />
+</div>
