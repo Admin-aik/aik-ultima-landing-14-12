@@ -66,14 +66,103 @@ export const NAV_LINKS: NavLinkItem[] = [
   {label: 'Contacto', href: '#contacto'},
 ];
 
-export const HERO_IMAGE = {
-  src: '/assets/images/hero_aula_caracas_1797243688419.jpg',
-  alt: 'Docentes venezolanos colaborando en un aula luminosa en Caracas con vista a las montañas del Ávila, con laptop, prototipos STEAM y pantalla interactiva',
-};
+export interface HeroBannerSlide {
+  id: string;
+  src: string;
+  alt: string;
+  shortLabel: string;
+  category: string;
+  title: string;
+  subtitle: string;
+  highlights: string[];
+}
+
+export const HERO_BANNER_SLIDES: HeroBannerSlide[] = [
+  {
+    id: 'clase-online-historia',
+    src: '/assets/images/aik_original/slider_clase_online_historia.jpg',
+    alt: 'Lección Digital Interactiva y Aprendizaje Activo en el Aula',
+    shortLabel: 'Lección Digital en Vivo',
+    category: 'Educación Activa · Doble Pantalla y Tablets',
+    title: 'Lección Digital Interactiva y Aprendizaje Activo en el Aula',
+    subtitle:
+      'Docentes en vivo guiando lecciones multimedia con pantallas interactivas 3D, mapas históricos digitales y tablets para cada estudiante venezolano.',
+    highlights: [
+      'Pantalla Táctil 3D',
+      'Doble Pantalla y Tablets',
+      'Docentes en Vivo',
+      'Participación Proactiva',
+    ],
+  },
+  {
+    id: 'seminario-edutech',
+    src: '/assets/images/aik_original/slider_seminario_edutech.jpg',
+    alt: 'Innovación Docente en Vivo con Recursos y Herramientas Digitales',
+    shortLabel: 'Seminario Edutech',
+    category: 'Herramientas Digitales e Inteligencia Artificial',
+    title: 'Innovación Docente en Vivo con Recursos y Herramientas Digitales',
+    subtitle:
+      'Demostración práctica de herramientas digitales, simuladores interactivos, prototipos STEAM y tecnologías aplicadas al aula escolar.',
+    highlights: [
+      'Pantallas Interactivas',
+      'Edutech Connect',
+      'Prototipos STEAM',
+      'Simuladores y VR',
+    ],
+  },
+  {
+    id: 'capacitacion-docente-circulo',
+    src: '/assets/images/aik_original/slider_capacitacion_circulo.jpg',
+    alt: 'Círculos Pedagógicos de Formación Docente en Innovación Educativa',
+    shortLabel: 'Capacitación Docente',
+    category: 'Formación AIK · Círculos Pedagógicos',
+    title: 'Círculos Pedagógicos de Formación Docente en Innovación Educativa',
+    subtitle:
+      'Mesas de trabajo colaborativo y diálogo formativo con educadores venezolanos para repensar dinámicas de enseñanza desde la práctica.',
+    highlights: [
+      'Diálogo Pedagógico',
+      'Docentes Venezolanos',
+      'Metodologías Activas',
+      'Acompañamiento Directo',
+    ],
+  },
+  {
+    id: 'taller-docentes-venezuela',
+    src: '/assets/images/aik_original/slider_taller_docentes_venezuela.jpg',
+    alt: 'Conferencias y Talleres Interactivos para el Magisterio',
+    shortLabel: 'Talleres Prácticos',
+    category: 'Formación y Actualización Docente',
+    title: 'Conferencias y Talleres Interactivos para el Magisterio',
+    subtitle:
+      'Facilitación presencial con retroalimentación continua, debate pedagógico y diseño curricular adaptado a la realidad de cada centro.',
+    highlights: [
+      'Facilitadores Especializados',
+      'Interacción Directa',
+      'Evaluación Formativa',
+      'Adaptabilidad Curricular',
+    ],
+  },
+  {
+    id: 'mesa-interactiva-estudiantes',
+    src: '/assets/images/aik_original/slider_mesa_interactiva_estudiantes.jpg',
+    alt: 'Aprendizaje Activo en Ciencias con Pantallas Táctiles e Interactivas',
+    shortLabel: 'Estudiantes Activos',
+    category: 'Ciencias y Colaboración en Aula',
+    title: 'Aprendizaje Activo en Ciencias con Pantallas Táctiles e Interactivas',
+    subtitle:
+      'Jóvenes de liceo explorando modelos biológicos tridimensionales y resolviendo retos científicos guiados por sus docentes.',
+    highlights: [
+      'Mesas Táctiles Interactivas',
+      'Modelos 3D en Ciencias',
+      'Trabajo Colaborativo',
+      'Ciencias Aplicadas',
+    ],
+  },
+];
 
 export const RETIRED_TEACHER_IMAGE = {
-  src: '/assets/images/docente_jubilada_taller_1797243690570.jpg',
-  alt: 'Docente venezolana experimentada con cabello canoso guiando un taller práctico con laptop, cuadernos y materiales de oficio junto a participantes',
+  src: '/assets/images/aik_original/slider_capacitacion_circulo.jpg',
+  alt: 'Círculo pedagógico de capacitación docente en Venezuela con educadores experimentados compartiendo saberes',
 };
 
 export const BRAND_LOGO = {
@@ -89,9 +178,9 @@ export const TRIAD_TOOLS: TriadTool[] = [
     subtitle: 'Criterio pedagógico y diseño ágil',
     description:
       'Aprende a utilizar la IA dentro de la formación para diseñar propuestas pedagógicas más ágiles, estructurar proyectos propios, optimizar tiempos y descubrir nuevas formas de aportar valor en el entorno educativo.',
-    imageUrl: '/assets/images/ia_venezuela_1797236369087.jpg',
+    imageUrl: '/assets/images/aik_original/slider_taller_docentes_venezuela.jpg',
     imageAlt:
-      'Docente venezolana planificando clases y estructurando ideas en su laptop y cuaderno dentro de un aula luminosa',
+      'Facilitadores y docentes venezolanos participando en un taller presencial de metodologías activas y evaluación formativa',
     surfaceClass: 'bg-[#DCE7F0]',
     workshopFocus:
       'Talleres prácticos donde cada docente transforma sus objetivos de aprendizaje en secuencias didácticas, rúbricas y recursos originales asistidos por IA con criterio propio.',
@@ -108,9 +197,9 @@ export const TRIAD_TOOLS: TriadTool[] = [
     subtitle: 'Continuidad y experiencias conectadas',
     description:
       'Aplicamos simuladores, plataformas interactivas y soluciones como Edutech Connect y CifraFlow: Educación Financiera Gamificada (para niños, jóvenes y adultos) para que docentes y centros educativos gestionen experiencias dinámicas, conectadas y con continuidad más allá de una clase puntual.',
-    imageUrl: '/assets/images/software_venezuela_1797236369187.jpg',
+    imageUrl: '/assets/images/aik_original/slider_seminario_edutech.jpg',
     imageAlt:
-      'Dos educadores venezolanos revisando simulaciones interactivas y un panel conectado en tablet y monitor dentro de un aula moderna',
+      'Docentes venezolanos demostrando Edutech Connect, laptops, tablets y herramientas digitales de aprendizaje en el aula',
     surfaceClass: 'bg-[#ECEFF3]',
     workshopFocus:
       'Integración real de entornos digitales en la ruta pedagógica para fomentar cultura financiera con CifraFlow (Educación Financiera Gamificada) y dar seguimiento continuo mediante Edutech Connect.',
@@ -127,9 +216,9 @@ export const TRIAD_TOOLS: TriadTool[] = [
     subtitle: 'Del concepto a la demostración en vivo',
     description:
       'Incorporamos pantallas interactivas, prototipos STEAM y recursos de realidad virtual dentro de las prácticas formativas para que las ideas cobren cuerpo, se demuestren en vivo y transformen los espacios de aprendizaje.',
-    imageUrl: '/assets/images/hardware_venezuela_1797236369525.jpg',
+    imageUrl: '/assets/images/aik_original/slider_mesa_interactiva_estudiantes.jpg',
     imageAlt:
-      'Facilitadora venezolana guiando a un estudiante en el armado de un prototipo electrónico STEAM frente a una pantalla interactiva',
+      'Docente y estudiantes venezolanos explorando modelos científicos sobre una mesa y pantalla táctil interactiva con tablet y laptop',
     surfaceClass: 'bg-[#DAE9E1]',
     workshopFocus:
       'Prácticas presenciales donde docentes y equipos escolares experimentan con prototipos físicos, pantallas inteligentes y entornos inmersivos listos para llevar al aula.',
